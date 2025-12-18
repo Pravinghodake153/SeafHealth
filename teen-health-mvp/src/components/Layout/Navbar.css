@@ -1,0 +1,243 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-sticky);
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: var(--font-size-xl);
+    text-decoration: none;
+}
+
+.brand-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: var(--radius-lg);
+    color: var(--bg-dark);
+}
+
+.shield-icon {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--bg-dark);
+    border-radius: 50%;
+    padding: 2px;
+    color: var(--color-primary);
+}
+
+.brand-text {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+}
+
+.navbar-link {
+    position: relative;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    padding: var(--spacing-2) 0;
+    transition: color var(--transition-fast);
+}
+
+.navbar-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transition: width var(--transition-base);
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+    color: var(--text-primary);
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+    width: 100%;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.navbar-toggle {
+    display: none;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-menu {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: var(--spacing-8);
+        background: var(--bg-dark);
+        border-top: 1px solid var(--surface-border);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-20px);
+        transition: all var(--transition-base);
+    }
+
+    .navbar-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        gap: var(--spacing-4);
+        width: 100%;
+    }
+
+    .navbar-link {
+        display: block;
+        padding: var(--spacing-3);
+        font-size: var(--font-size-lg);
+        text-align: center;
+        border-radius: var(--radius-lg);
+    }
+
+    .navbar-link:hover,
+    .navbar-link.active {
+        background: var(--surface-glass);
+    }
+
+    .navbar-link::after {
+        display: none;
+    }
+
+    .navbar-actions {
+        width: 100%;
+        margin-top: var(--spacing-6);
+    }
+
+    .navbar-actions .btn {
+        width: 100%;
+    }
+
+    .navbar-actions {
+        flex-direction: column;
+    }
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.toggle-track {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border-radius: 14px;
+    border: 1px solid var(--surface-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    transition: all 0.3s ease;
+}
+
+.toggle-icon {
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.toggle-icon.sun {
+    color: #fbbf24;
+}
+
+.toggle-icon.moon {
+    color: #818cf8;
+}
+
+.toggle-thumb {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+    border-radius: 50%;
+    left: 3px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+}
+
+.toggle-thumb.light {
+    left: calc(100% - 25px);
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+}
+
+.theme-toggle:hover .toggle-track {
+    border-color: var(--color-primary);
+}
+
+.theme-toggle:hover .toggle-thumb {
+    transform: scale(1.1);
+}
+
+/* Light Theme Styles for Toggle */
+[data-theme="light"] .toggle-track {
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    border-color: #bae6fd;
+}

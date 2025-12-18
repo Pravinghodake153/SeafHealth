@@ -1,0 +1,258 @@
+.about-page {
+    padding: var(--spacing-8) 0;
+    min-height: calc(100vh - 72px);
+}
+
+.about-container {
+    max-width: 900px;
+}
+
+/* Header */
+.about-header {
+    margin-bottom: var(--spacing-8);
+    text-align: center;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-4);
+    transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+.page-title {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-3);
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    margin: 0;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Sections */
+.section {
+    margin-bottom: var(--spacing-12);
+}
+
+.section-title {
+    font-size: var(--font-size-2xl);
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+}
+
+/* Story Card */
+.story-card {
+    text-align: center;
+    padding: var(--spacing-10);
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.05), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(45, 212, 191, 0.15);
+}
+
+.story-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: var(--radius-2xl);
+    color: var(--bg-dark);
+    margin-bottom: var(--spacing-6);
+}
+
+.story-card h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-4);
+}
+
+.story-card p {
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-4);
+    line-height: 1.8;
+}
+
+.story-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-6);
+}
+
+.stat-card {
+    text-align: center;
+    padding: var(--spacing-8);
+}
+
+.stat-number {
+    display: block;
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-3);
+}
+
+.stat-description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Approach */
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+}
+
+.approach-card {
+    text-align: center;
+}
+
+.approach-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: var(--surface-glass);
+    border-radius: var(--radius-xl);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-4);
+}
+
+.approach-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-2);
+}
+
+.approach-description {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Beneficiaries */
+.beneficiaries-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+    padding: var(--spacing-6);
+}
+
+.beneficiary-item {
+    padding: var(--spacing-4);
+    background: var(--surface-glass);
+    border-radius: var(--radius-lg);
+}
+
+.beneficiary-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+}
+
+.beneficiary-header svg {
+    color: var(--color-success);
+}
+
+.beneficiary-header h4 {
+    margin: 0;
+    font-size: var(--font-size-base);
+}
+
+.beneficiary-item p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Values */
+.values-card {
+    padding: var(--spacing-8);
+    text-align: center;
+}
+
+.values-card h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-6);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-4);
+}
+
+.value-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.value-item strong {
+    font-size: var(--font-size-lg);
+}
+
+.value-item span {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* CTA */
+.about-cta {
+    text-align: center;
+    padding: var(--spacing-12);
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-2xl);
+}
+
+.about-cta h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-2);
+}
+
+.about-cta p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .stats-grid,
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficiaries-list {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

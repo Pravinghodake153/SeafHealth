@@ -1,0 +1,305 @@
+.dashboard {
+    padding: var(--spacing-8) 0;
+    min-height: calc(100vh - 72px);
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.dashboard-welcome {
+    text-align: center;
+}
+
+.dashboard-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-2);
+}
+
+.dashboard-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+/* Stats */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-4);
+    text-align: center;
+}
+
+.stat-icon {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-2);
+}
+
+.stat-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+}
+
+.feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-6);
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    transition: all var(--transition-slow);
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    background: var(--surface-glass-hover);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+/* Feature Colors */
+.feature-primary::before {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+}
+
+.feature-secondary::before {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-secondary-light));
+}
+
+.feature-accent::before {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+}
+
+.feature-purple::before {
+    background: linear-gradient(90deg, #8B5CF6, #A78BFA);
+}
+
+.feature-danger::before {
+    background: linear-gradient(90deg, var(--color-danger), #F87171);
+}
+
+.feature-teal::before {
+    background: linear-gradient(90deg, #14B8A6, #2DD4BF);
+}
+
+.feature-blue::before {
+    background: linear-gradient(90deg, #3B82F6, #60A5FA);
+}
+
+.feature-primary .feature-icon {
+    color: var(--color-primary);
+}
+
+.feature-secondary .feature-icon {
+    color: var(--color-secondary);
+}
+
+.feature-accent .feature-icon {
+    color: var(--color-accent);
+}
+
+.feature-purple .feature-icon {
+    color: #8B5CF6;
+}
+
+.feature-danger .feature-icon {
+    color: var(--color-danger);
+}
+
+.feature-teal .feature-icon {
+    color: #14B8A6;
+}
+
+.feature-blue .feature-icon {
+    color: #3B82F6;
+}
+
+.feature-badge {
+    position: absolute;
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    padding: var(--spacing-1) var(--spacing-2);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+}
+
+.badge-primary {
+    background: rgba(45, 212, 191, 0.15);
+    color: var(--color-primary);
+}
+
+.badge-purple {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8B5CF6;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: var(--surface-glass);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-4);
+}
+
+.feature-content {
+    flex: 1;
+}
+
+.feature-subtitle {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.feature-title {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    margin: var(--spacing-1) 0 var(--spacing-2);
+}
+
+.feature-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.feature-action {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    margin-top: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--surface-border);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.feature-card:hover .feature-action {
+    color: var(--color-primary);
+    gap: var(--spacing-2);
+}
+
+/* Safety Notice */
+.safety-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-6);
+    background: rgba(251, 113, 133, 0.05);
+    border: 1px solid rgba(251, 113, 133, 0.15);
+}
+
+.notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(251, 113, 133, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.notice-content {
+    flex: 1;
+}
+
+.notice-title {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-1);
+}
+
+.notice-text {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--spacing-3);
+        padding: var(--spacing-3);
+    }
+
+    .stat-icon {
+        margin-bottom: 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .safety-notice {
+        flex-direction: column;
+        text-align: center;
+    }
+}

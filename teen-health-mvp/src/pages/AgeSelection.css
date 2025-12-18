@@ -1,0 +1,201 @@
+.age-page {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-12) 0;
+}
+
+.age-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.age-content {
+    text-align: center;
+}
+
+/* Header */
+.age-header {
+    margin-bottom: var(--spacing-10);
+}
+
+.age-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: var(--radius-2xl);
+    color: var(--bg-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.age-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-3);
+}
+
+.age-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Age Grid */
+.age-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+}
+
+.age-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-6);
+    background: var(--surface-glass);
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.age-card:hover {
+    background: var(--surface-glass-hover);
+    transform: translateY(-4px);
+}
+
+.age-card.selected {
+    transform: translateY(-4px);
+}
+
+.age-card-primary.selected {
+    border-color: var(--color-primary);
+    background: rgba(45, 212, 191, 0.1);
+    box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+}
+
+.age-card-secondary.selected {
+    border-color: var(--color-secondary);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+}
+
+.age-card-accent.selected {
+    border-color: var(--color-accent);
+    background: rgba(251, 113, 133, 0.1);
+    box-shadow: 0 0 30px rgba(251, 113, 133, 0.2);
+}
+
+.age-card-icon {
+    font-size: 40px;
+    margin-bottom: var(--spacing-4);
+}
+
+.age-card-content {
+    flex: 1;
+}
+
+.age-card-label {
+    display: inline-block;
+    padding: var(--spacing-1) var(--spacing-3);
+    background: var(--surface-glass);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-2);
+}
+
+.age-card-title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-2);
+    color: var(--text-primary);
+}
+
+.age-card-description {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.age-card-check {
+    position: absolute;
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    color: var(--color-success);
+}
+
+/* Privacy Note */
+.age-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    background: rgba(45, 212, 191, 0.05);
+    border: 1px solid rgba(45, 212, 191, 0.15);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-6);
+    text-align: left;
+}
+
+.age-privacy svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.age-privacy p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+/* Actions */
+.age-actions {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.age-actions .btn {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.age-actions .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .age-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-3);
+    }
+
+    .age-card {
+        flex-direction: row;
+        text-align: left;
+        gap: var(--spacing-4);
+    }
+
+    .age-card-icon {
+        margin-bottom: 0;
+    }
+
+    .age-card-check {
+        position: static;
+        margin-left: auto;
+    }
+}
